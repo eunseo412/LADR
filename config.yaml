@@ -1,0 +1,64 @@
+# =============================================================
+# §5.0 Layer Selection Divergence 실험 설정
+# =============================================================
+
+seed: 42
+
+# --- 데이터셋 ---
+dataset:
+  name: "allenai/qasper"
+  split: "test"          # QASPER의 train/validation/test 중 pilot 추출 대상
+  n_pilot_docs: 40        # 30~50편 pilot 규모 (기본 40)
+  cache_dir: "./cache/qasper_raw"
+
+# --- 임베딩 ---
+embedding:
+  model_name: "sentence-transformers/all-mpnet-base-v2"
+  batch_size: 32
+  normalize: true          # L2-normalize 강제 (§2.2 가정)
+  device: "cuda"           # "cuda" | "cpu" | "mps"
+  cache_dir: "./cache/embeddings"
+
+# --- LADR 알고리즘 (§5.0 전용 2-level 축소판: 문단 -> 문장) ---
+ladr:
+  d_max: 1                 # 0=문단 그대로, 1=문장까지 drill-down (2-level만 사용)
+  representative: "node_text_embedding"   # §2.2 1순위 채택안. 다른 값: mean_centroid | medoid | meb
+  threshold_mode: "fixed"  # "fixed" | "topk_dynamic"
+  threshold_fixed_value: 0.55
+  topk_dynamic_k: 5        # threshold_mode=topk_dynamic일 때, 현재 frontier top-k의 k번째 점수를 T로 사용
+
+# --- Query 유형별 생성 개수 (문서당) ---
+query_types:
+  a_factual:
+    count: 2
+  b_thematic:
+    count: 1
+  c_multihop:
+    count: 1
+
+# --- LLM (query 유형 b, c 생성용) ---
+llm:
+  provider: "openai"        # "openai" | "local" (나중에 로컬 모델로 교체 시 이 값만 변경)
+  model: "gpt-4o-mini"
+  temperature: 0.3
+  max_output_tokens: 500
+  # local 모드용 자리 (나중에 사용) — vLLM/Ollama 등 OpenAI-호환 엔드포인트를 가리키게 될 예정
+  local_base_url: "http://localhost:8000/v1"
+  local_model_name: "Qwen2.5-7B-Instruct"
+
+# --- HotpotQA 보강 (query 유형 c 보강용, 옵션) ---
+hotpotqa:
+  enabled: false
+  name: "hotpot_qa"
+  config: "distractor"
+  split: "validation"
+
+# --- 경로 ---
+paths:
+  output_dir: "./outputs/exp0"
+  queries_dir: "./outputs/exp0/queries"          # 생성된 query 저장
+  review_dir: "./outputs/exp0/review"            # 사람 검수용 CSV
+  depth_records_dir: "./outputs/exp0/depth_records"
+  metrics_dir: "./outputs/exp0/metrics"
+  viz_dir: "./outputs/exp0/viz"
+  report_dir: "./outputs/exp0/report"
