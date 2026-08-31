@@ -55,10 +55,10 @@ hotpotqa:
 
 # --- 경로 ---
 paths:
-  output_dir: "./outputs/exp3"
+  output_dir: "./outputs/exp4"
   queries_dir: "./outputs/exp0/queries"          # 생성된 query 저장
   review_dir: "./outputs/exp0/review"            # 사람 검수용 CSV
-  depth_records_dir: "./outputs/exp3/depth_records"
-  metrics_dir: "./outputs/exp3/metrics"
-  viz_dir: "./outputs/exp3/viz"
-  report_dir: "./outputs/exp3/report"
+  depth_records_dir: "./outputs/exp4/depth_records"
+  metrics_dir: "./outputs/exp4/metrics"
+  viz_dir: "./outputs/exp4/viz"
+  report_dir: "./outputs/exp4/report"
