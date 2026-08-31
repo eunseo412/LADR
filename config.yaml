@@ -16,7 +16,7 @@ embedding:
   model_name: "sentence-transformers/all-mpnet-base-v2"
   batch_size: 32
   normalize: true          # L2-normalize 강제 (§2.2 가정)
-  device: "cuda"           # "cuda" | "cpu" | "mps"
+  device: "cpu"           # "cuda" | "cpu" | "mps"
   cache_dir: "./cache/embeddings"
 
 # --- LADR 알고리즘 (§5.0 전용 2-level 축소판: 문단 -> 문장) ---
@@ -24,7 +24,7 @@ ladr:
   d_max: 1                 # 0=문단 그대로, 1=문장까지 drill-down (2-level만 사용)
   representative: "node_text_embedding"   # §2.2 1순위 채택안. 다른 값: mean_centroid | medoid | meb
   threshold_mode: "fixed"  # "fixed" | "topk_dynamic"
-  threshold_fixed_value: 0.55
+  threshold_fixed_value: 0.75
   topk_dynamic_k: 5        # threshold_mode=topk_dynamic일 때, 현재 frontier top-k의 k번째 점수를 T로 사용
 
 # --- Query 유형별 생성 개수 (문서당) ---
@@ -39,7 +39,7 @@ query_types:
 # --- LLM (query 유형 b, c 생성용) ---
 llm:
   provider: "openai"        # "openai" | "local" (나중에 로컬 모델로 교체 시 이 값만 변경)
-  model: "gpt-4o-mini"
+  model: "gpt-5.5"
   temperature: 0.3
   max_output_tokens: 500
   # local 모드용 자리 (나중에 사용) — vLLM/Ollama 등 OpenAI-호환 엔드포인트를 가리키게 될 예정
@@ -55,10 +55,10 @@ hotpotqa:
 
 # --- 경로 ---
 paths:
-  output_dir: "./outputs/exp0"
+  output_dir: "./outputs/exp3"
   queries_dir: "./outputs/exp0/queries"          # 생성된 query 저장
   review_dir: "./outputs/exp0/review"            # 사람 검수용 CSV
-  depth_records_dir: "./outputs/exp0/depth_records"
-  metrics_dir: "./outputs/exp0/metrics"
-  viz_dir: "./outputs/exp0/viz"
-  report_dir: "./outputs/exp0/report"
+  depth_records_dir: "./outputs/exp3/depth_records"
+  metrics_dir: "./outputs/exp3/metrics"
+  viz_dir: "./outputs/exp3/viz"
+  report_dir: "./outputs/exp3/report"

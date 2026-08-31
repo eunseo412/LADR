@@ -15,7 +15,7 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 @dataclass
 class LLMConfig:
     provider: str = "openai"
-    model: str = "gpt-4o-mini"
+    model: str = "gpt-5.5"
     temperature: float = 0.3
     max_output_tokens: int = 500
     local_base_url: str = "http://localhost:8000/v1"

@@ -26,6 +26,12 @@ sys.path.append(str(Path(__file__).resolve().parent.parent))
 from common.config_loader import load_config
 from common.schema import Document, Paragraph, Sentence, QAItem
 
+from dotenv import load_dotenv
+load_dotenv()
+
+from pathlib import Path
+from dotenv import load_dotenv
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")
 
 _SENT_SPLIT_RE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])")
 
@@ -106,8 +112,7 @@ def load_pilot_documents(cfg) -> List[Tuple[Document, List[QAItem]]]:
     if cache_file.exists():
         with open(cache_file, "rb") as f:
             return pickle.load(f)
-
-    ds = load_dataset(cfg.dataset.name, split=cfg.dataset.split)
+    ds = load_dataset(cfg.dataset.name, split=cfg.dataset.split, revision="refs/convert/parquet")
     rng = random.Random(cfg.seed)
     indices = list(range(len(ds)))
     rng.shuffle(indices)
